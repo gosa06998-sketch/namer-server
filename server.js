@@ -44,7 +44,7 @@ function onMessage(p,m){if(!m||typeof m!=='object'||typeof m.t!=='string')return
     if(!r||r.phase!=='live'||!p.alive)break;
     if(p.team!=='T'){send(p.ws,{t:'error',msg:'Только ШТУРМ может закладывать бомбу'});break;}
     if(r.bomb){send(p.ws,{t:'error',msg:'Бомба уже заложена'});break;}
-    const sites=[{name:'A',x:17,z:-19},{name:'B',x:-23,z:-19}];
+    const sites=[{name:'A',x:25,z:-19},{name:'B',x:-23,z:-19}];
     const site=sites.find(s=>Math.hypot(p.x-s.x,p.z-s.z)<=7.2);
     if(!site){send(p.ws,{t:'error',msg:'Закладывать можно только на площадке A или B'});break;}
     r.bomb={site:site.name,by:p.id,ends:now()+40000};
